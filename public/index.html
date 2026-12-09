@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>淡江大學 3D 校園多人漫遊</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="./libraries/p5.min.js"></script>
+  <script src="./libraries/p5.sound.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./mp.js"></script>
+</head>
+<body>
+  <div id="login-overlay">
+    <div class="login-card">
+      <h2>🏫 淡江 3D 校園連線</h2>
+      <label for="nickname-input">玩家暱稱（最多 12 字）</label>
+      <input id="nickname-input" type="text" maxlength="12" placeholder="輸入你的暱稱" />
+
+      <label>選擇角色代表色</label>
+      <div class="avatar-group">
+        <button type="button" class="avatar-btn active" data-id="0">橘色</button>
+        <button type="button" class="avatar-btn" data-id="1">藍色</button>
+        <button type="button" class="avatar-btn" data-id="2">綠色</button>
+        <button type="button" class="avatar-btn" data-id="3">粉色</button>
+        <button type="button" class="avatar-btn" data-id="4">紫色</button>
+      </div>
+
+      <button id="start-game-btn" type="button">進入校園</button>
+    </div>
+  </div>
+
+  <div id="chat-box" class="hidden">
+    <div id="chat-messages"></div>
+    <div id="chat-bar">
+      <input id="chat-input" type="text" maxlength="120" placeholder="輸入聊天訊息，按 Enter 送出..." />
+      <button id="chat-send-btn" type="button">送出</button>
+    </div>
+  </div>
+
+  <script src="./sketch.js"></script>
+</body>
+</html>
